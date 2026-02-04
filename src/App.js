@@ -1,24 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import MealCategories from "./MyComponents/MealCategories";
+import MealsByCategory from "./MyComponents/MealsByCategory";
+// import MealDetails from "./MyComponents/MealDetails"; 
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div>
+        <h1>Meal Explorer</h1>
+        <nav>
+          <Link to="/categories">All Categories</Link>
+        </nav>
+
+        <Routes>
+          <Route path="/categories" element={<MealCategories />} />
+          <Route path="/categories/:name" element={<MealsByCategory />} />
+          {/* <Route path="/meal/:id" element={<MealDetails />} />  */}
+        </Routes>
+      </div>
+    </Router>
   );
 }
 
